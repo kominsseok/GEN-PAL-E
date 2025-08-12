@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puzzle GEN</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Apple에서 사용하는 San Francisco 폰트와 유사한 Inter 폰트를 기본으로 설정합니다. */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f5f5f7; /* Apple의 밝은 회색 배경 */
+            color: #1d1d1f; /* Apple의 기본 텍스트 색상 */
+            scroll-behavior: smooth; /* 부드러운 스크롤 효과 */
+        }
+        /* 사이드바와 메인 컨텐츠 영역의 위치 전환 애니메이션 */
+        #sidebar, #main-content {
+            transition: all 0.3s ease-in-out;
+        }
+        /* 헤더와 사이드바의 배경 블러 효과 */
+        .header-blur, .sidebar-blur {
+            backdrop-filter: saturate(180%) blur(20px);
+        }
+        .header-blur {
+             background-color: rgba(255, 255, 255, 0.8);
+        }
+        .sidebar-blur {
+            background-color: rgba(28, 28, 30, 0.75);
+        }
+        /* 메인 컨텐츠의 카드 스타일 */
+        .content-card {
+            background-color: #ffffff;
+            border-radius: 1.5rem; /* 24px */
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .content-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+        /* 사이드바 활성 링크 스타일 */
+        #sidebar nav a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- 사이드바 (JS로 제어하기 위해 md:translate-x-0 클래스 제거) -->
+    <aside id="sidebar" class="fixed top-0 left-0 w-64 h-full text-gray-200 p-6 z-30 transform -translate-x-full sidebar-blur">
+        <h2 class="text-2xl font-bold mb-8 text-white">콘텐츠</h2>
+        <nav>
+            <a href="#about" class="block py-2.5 px-4 rounded transition duration-200 hover:bg-white/10">소개</a>
+            <a href="#projects" class="block py-2.5 px-4 rounded transition duration-200 hover:bg-white/10">프로젝트</a>
+            <a href="#gallery" class="block py-2.5 px-4 rounded transition duration-200 hover:bg-white/10">갤러리</a>
+            <a href="#contact" class="block py-2.5 px-4 rounded transition duration-200 hover:bg-white/10">연락처</a>
+        </nav>
+    </aside>
+
+    <!-- 메인 컨텐츠 영역 (JS로 제어하기 위해 md:ml-64 클래스 제거) -->
+    <div id="main-content" class="relative">
+        <!-- 헤더 -->
+        <header class="sticky top-0 z-20 header-blur">
+            <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+                <!-- 사이드바 토글 버튼 -->
+                <button id="sidebar-toggle" class="text-gray-800 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+                <div class="hidden md:block text-xl font-bold">
+                    Puzzle GEN
+                </div>
+                <!-- 네비게이션 메뉴 -->
+                <nav class="hidden md:flex space-x-8 items-center text-sm font-medium text-gray-600">
+                    <a href="#about" class="hover:text-black">소개</a>
+                    <a href="#projects" class="hover:text-black">프로젝트</a>
+                    <a href="#skills" class="hover:text-black">기술</a>
+                    <a href="#contact" class="bg-black text-white px-3 py-1 rounded-full hover:bg-gray-800 transition">문의하기</a>
+                </nav>
+                <div class="md:hidden text-xl font-bold">
+                    Puzzle GEN
+                </div>
+            </div>
+        </header>
+
+        <!-- 메인 -->
+        <main class="p-6 md:p-12">
+            <!-- 소개 섹션 (히어로) -->
+            <section id="about" class="text-center mb-16 md:mb-24 pt-16">
+                <h1 class="text-4xl md:text-6xl font-bold tracking-tight mb-4">놀라움으로 가득한.</h1>
+                <p class="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">이곳은 당신의 비전을 현실로 만드는 공간입니다. 창의적인 아이디어와 기술이 만나 새로운 가치를 창출합니다.</p>
+            </section>
+
+            <!-- 프로젝트 섹션 -->
+            <section id="projects" class="mb-16 md:mb-24 pt-16">
+                 <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">주요 프로젝트</h2>
+                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- 카드 1 -->
+                    <div class="content-card">
+                        <div class="p-8 md:p-12 h-full flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-2xl md:text-3xl font-bold mb-2">프로젝트 Alpha</h3>
+                                <p class="text-gray-600 mb-4">혁신적인 사용자 경험을 제공하는 웹 애플리케이션입니다.</p>
+                            </div>
+                            <a href="#" class="font-semibold text-blue-600 hover:underline">더 알아보기 &rarr;</a>
+                        </div>
+                    </div>
+                    <!-- 카드 2 -->
+                    <div class="content-card">
+                         <img src="https://placehold.co/800x600/e2e8f0/334155?text=Project+Beta" 
+                             onerror="this.onerror=null;this.src='https://placehold.co/800x600/e2e8f0/334155?text=Image+Not+Found';"
+                             alt="프로젝트 베타 이미지" class="w-full h-64 object-cover">
+                        <div class="p-8 md:p-12">
+                            <h3 class="text-2xl md:text-3xl font-bold mb-2">프로젝트 Beta</h3>
+                            <p class="text-gray-600 mb-4">데이터 시각화를 통해 인사이트를 발견하는 대시보드입니다.</p>
+                            <a href="#" class="font-semibold text-blue-600 hover:underline">더 알아보기 &rarr;</a>
+                        </div>
+                    </div>
+                 </div>
+            </section>
+
+            <!-- 연락처 섹션 -->
+            <section id="contact" class="pt-16">
+                <div class="content-card lg:col-span-2">
+                    <div class="p-8 md:p-12 text-center">
+                        <h3 class="text-3xl md:text-4xl font-bold mb-3">새로운 가능성</h3>
+                        <p class="text-gray-600 max-w-2xl mx-auto mb-6">당신의 아이디어를 기다립니다. 함께 멋진 프로젝트를 만들어봐요.</p>
+                        <a href="#" class="bg-blue-600 text-white px-6 py-3 rounded-full font-semibold hover:bg-blue-700 transition">지금 연락하기</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 푸터 -->
+        <footer class="text-center p-8 mt-12 border-t border-gray-200">
+            <p class="text-sm text-gray-500">&copy; 2024 Puzzle GEN. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- 오버레이 (모바일에서 사이드바 열렸을 때) -->
+    <div id="overlay" class="fixed inset-0 bg-black opacity-50 z-20 hidden"></div>
+
+    <script>
+        // --- DOM 요소 가져오기 ---
+        const sidebar = document.getElementById('sidebar');
+        const sidebarToggle = document.getElementById('sidebar-toggle');
+        const overlay = document.getElementById('overlay');
+        const mainContent = document.getElementById('main-content');
+        const sidebarLinks = document.querySelectorAll('#sidebar nav a');
+
+        // --- 상태 관리 ---
+        const isDesktop = () => window.innerWidth >= 768;
+
+        // --- 함수 ---
+        const setSidebarState = (open) => {
+            if (isDesktop()) {
+                // 데스크탑: 아코디언 방식
+                mainContent.style.transition = 'margin-left 0.3s ease-in-out';
+                if (open) {
+                    sidebar.classList.remove('-translate-x-full');
+                    mainContent.classList.add('md:ml-64');
+                } else {
+                    sidebar.classList.add('-translate-x-full');
+                    mainContent.classList.remove('md:ml-64');
+                }
+                overlay.classList.add('hidden'); // 데스크탑에선 오버레이 항상 숨김
+            } else {
+                // 모바일: 오버레이 방식
+                if (open) {
+                    sidebar.classList.add('translate-x-0');
+                    overlay.classList.remove('hidden');
+                } else {
+                    sidebar.classList.remove('translate-x-0');
+                    overlay.classList.add('hidden');
+                }
+            }
+        };
+
+        const toggleSidebar = () => {
+            // 현재 사이드바가 열려있는지 확인
+            const isOpen = sidebar.classList.contains('translate-x-0') || !sidebar.classList.contains('-translate-x-full');
+            setSidebarState(!isOpen);
+        };
+
+        // --- 이벤트 리스너 ---
+        sidebarToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleSidebar();
+        });
+
+        overlay.addEventListener('click', () => setSidebarState(false));
+
+        sidebarLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                sidebarLinks.forEach(l => l.classList.remove('active'));
+                e.currentTarget.classList.add('active');
+                // 모바일에서 링크 클릭 시 사이드바 닫기
+                if (!isDesktop()) {
+                    setSidebarState(false);
+                }
+            });
+        });
+
+        // --- 초기화 ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // 데스크탑이면 사이드바를 열린 상태로 시작
+            setSidebarState(isDesktop());
+            // 첫 번째 링크 활성화
+            if (sidebarLinks.length > 0) {
+                sidebarLinks[0].classList.add('active');
+            }
+        });
+
+        // 창 크기 변경 시 상태 재설정
+        let resizeTimeout;
+        window.addEventListener('resize', () => {
+            // 디바운싱으로 불필요한 실행 방지
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(() => {
+                mainContent.style.transition = 'none'; // 리사이즈 중에는 애니메이션 비활성화
+                // 데스크탑/모바일 전환 시 상태를 기본값으로 리셋
+                setSidebarState(isDesktop());
+            }, 100);
+        });
+    </script>
+
+</body>
+</html>
